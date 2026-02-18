@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import Link from "next/link";
+import React, { useState } from "react";
 import { Gift, Heart, Share2, RotateCcw, Send } from "lucide-react";
 
 export default function ChineseNewYear() {
@@ -28,15 +29,23 @@ export default function ChineseNewYear() {
   };
 
   return (
-    <div className="min-h-screen bg-red-700 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
-      
-      {/* ลายเมฆมงคล (ตกแต่ง) */}
-      <div className="absolute top-0 w-full flex justify-around opacity-20 pointer-events-none">
-         <span className="text-[150px]">☁️</span>
-         <span className="text-[150px]">☁️</span>
-      </div>
-
+    <div
+      className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden font-sans"
+      style={{
+        backgroundImage: "url('/ma.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+      }}
+    >
       <main className="z-10 w-full max-w-md">
+        {/* ปุ่มเข้าสู่ระบบ */}
+        <div className="mt-4 flex justify-end">
+          <Link href="/login" className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-400 text-red-900 rounded-full font-semibold shadow-md">
+            เข้าสู่ระบบ
+          </Link>
+        </div>
+
         {!isSent ? (
           /* --- หน้าแรก & หน้าเขียนคำอวยพร --- */
           <div className="text-center">
@@ -62,6 +71,7 @@ export default function ChineseNewYear() {
                 </div>
                 <h2 className="text-2xl font-bold text-gray-800 mb-6">เขียนคำอวยพร</h2>
                 <textarea
+                  value={message}
                   className="w-full p-4 border-2 border-red-100 rounded-xl focus:border-yellow-500 outline-none min-h-[150px] text-gray-700 text-lg"
                   placeholder="ขอให้ปีนี้เฮงๆ รวยๆ..."
                   onChange={(e) => setMessage(e.target.value)}
@@ -112,7 +122,7 @@ export default function ChineseNewYear() {
                 onClick={handleShare}
                 className="bg-yellow-500 hover:bg-yellow-400 text-red-900 font-bold py-4 rounded-full flex items-center justify-center gap-2 shadow-xl transition-all active:scale-95"
               >
-                <Share2 className="w-6 w-6" /> ส่งต่ออั่งเปานี้
+                <Share2 className="w-6 h-6" /> ส่งต่ออั่งเปานี้
               </button>
               <button 
                 onClick={() => { setIsSent(false); setIsOpened(false); }}
